@@ -1,0 +1,280 @@
+Lexiora
+===
+WPF
+.NET 8
+PostgreSQL
+EF Core
+MVVM
+Code first
+===
+Clean MVVM + Feature Based
+===
+Lexiora.sln
+│
+├── Lexiora.WPF
+├── Lexiora.Application
+├── Lexiora.Domain
+├── Lexiora.Infrastructure
+├── Lexiora.Persistence
+└── Lexiora.Shared
+=====
+1. Lexiora.WPF
+
+UI Layer.
+
+Chứa:
+
+Views
+ViewModels
+App.xaml
+Resources
+Styles
+Structure
+Lexiora.WPF
+│
+├── App.xaml
+├── App.xaml.cs
+│
+├── Views
+│   ├── Dashboard
+│   ├── Vocabulary
+│   ├── Study
+│   └── Statistics
+│
+├── ViewModels
+│   ├── Dashboard
+│   ├── Vocabulary
+│   ├── Study
+│   └── Statistics
+│
+├── Controls
+│   ├── FlashCardControl.xaml
+│   ├── ProgressRing.xaml
+│   └── StatisticCard.xaml
+│
+├── Resources
+│   ├── Styles
+│   ├── Themes
+│   ├── Colors
+│   └── Templates
+│
+├── Services
+│   ├── Navigation
+│   ├── Dialog
+│   └── Notification
+│
+├── Helpers
+│
+└── Extensions
+2. Lexiora.Domain
+
+Core business entities.
+
+KHÔNG phụ thuộc gì cả.
+
+Structure
+Lexiora.Domain
+│
+├── Entities
+│   ├── VocabularyEntry.cs
+│   ├── VocabularyReview.cs
+│   └── StudySession.cs
+│
+├── Enums
+│   ├── StudyType.cs
+│   └── DifficultyLevel.cs
+│
+├── Common
+│   ├── BaseEntity.cs
+│   └── AuditableEntity.cs
+│
+└── Constants
+3. Lexiora.Application
+
+Business logic.
+
+Use cases.
+
+Structure
+Lexiora.Application
+│
+├── Interfaces
+│   ├── Repositories
+│   ├── Services
+│   └── Infrastructure
+│
+├── Features
+│   │
+│   ├── Vocabulary
+│   │   ├── Commands
+│   │   ├── Queries
+│   │   ├── DTOs
+│   │   ├── Validators
+│   │   └── Mappers
+│   │
+│   ├── Study
+│   │
+│   └── Statistics
+│
+├── Behaviors
+│
+├── Exceptions
+│
+└── DependencyInjection.cs
+4. Lexiora.Persistence
+
+EF Core + PostgreSQL.
+
+Structure
+Lexiora.Persistence
+│
+├── Context
+│   └── LexioraDbContext.cs
+│
+├── Configurations
+│   ├── VocabularyEntryConfiguration.cs
+│   ├── VocabularyReviewConfiguration.cs
+│   └── StudySessionConfiguration.cs
+│
+├── Repositories
+│   ├── VocabularyRepository.cs
+│   ├── StudySessionRepository.cs
+│   └── ReviewRepository.cs
+│
+├── Migrations
+│
+├── Seed
+│
+└── DependencyInjection.cs
+5. Lexiora.Infrastructure
+
+Các service ngoài business.
+
+Ví dụ:
+
+Export Excel
+Audio
+File
+Logging
+Notification
+Structure
+Lexiora.Infrastructure
+│
+├── Audio
+│
+├── FileSystem
+│
+├── Logging
+│
+├── Notifications
+│
+└── DependencyInjection.cs
+6. Lexiora.Shared
+
+Shared models/utilities.
+
+Structure
+Lexiora.Shared
+│
+├── Result
+│
+├── Extensions
+│
+├── Helpers
+│
+└── Constants
+
+=====
+Database Design
+Trong code và ef migration
+NuGet Packages
+WPF
+CommunityToolkit.Mvvm
+MaterialDesignThemes
+MaterialDesignColors
+EF Core
+Microsoft.EntityFrameworkCore
+Microsoft.EntityFrameworkCore.Design
+Npgsql.EntityFrameworkCore.PostgreSQL
+Logging
+Serilog
+Serilog.Sinks.File
+Dependency Flow
+WPF
+ ↓
+Application
+ ↓
+Domain
+
+Persistence -> Application
+Infrastructure -> Application
+Architecture Pattern
+
+Bạn đang gần giống:
+
+Clean Architecture + MVVM
+
+nhưng nhẹ hơn backend enterprise.
+
+Feature Structure (rất quan trọng)
+
+Ví dụ:
+
+Features
+└── Vocabulary
+    ├── Commands
+    │   ├── CreateVocabulary
+    │   ├── UpdateVocabulary
+    │   └── DeleteVocabulary
+    │
+    ├── Queries
+    │   ├── GetVocabularyByDate
+    │   ├── GetVocabularyByWeek
+    │   └── GetVocabularyByMonth
+    │
+    ├── DTOs
+    │
+    ├── Validators
+    │
+    └── Mappers
+
+Scale cực khỏe.
+
+Views nên có
+Dashboard
+DashboardView.xaml
+Vocabulary
+VocabularyListView.xaml
+VocabularyEditorView.xaml
+Study
+StudySetupView.xaml
+FlashcardStudyView.xaml
+StudyResultView.xaml
+Statistics
+StatisticsView.xaml
+Flashcard Control riêng
+
+Rất quan trọng.
+
+Controls
+└── FlashCardControl.xaml
+
+Sau này:
+
+flip animation
+transition
+keyboard shortcut
+
+đều xử lý tại đây.
+
+PostgreSQL có hợp không?
+
+Có.
+
+Nhưng thật ra:
+
+SQLite hợp hơn cho desktop app local.
+
+======
+
+tôi đổi ý và muốn dùng sql lite,

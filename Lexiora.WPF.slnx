@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="Lexiora.Application/Lexiora.Application.csproj" />
+  <Project Path="Lexiora.Domain/Lexiora.Domain.csproj" />
+  <Project Path="Lexiora.Infrastructure/Lexiora.Infrastructure.csproj" />
+  <Project Path="Lexiora.Persistence/Lexiora.Persistence.csproj" />
+  <Project Path="Lexiora.Shared/Lexiora.Shared.csproj" />
+  <Project Path="Lexiora.WPF/Lexiora.WPF.csproj" />
+</Solution>
